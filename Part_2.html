@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 2: jQuery Effects</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    button {
+      margin: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    img {
+      display: block;
+      margin-top: 10px;
+    }
+    #panel {
+      background-color: lightblue;
+      padding: 10px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Task 2: Visibility Methods</h2>
+  <p id="myPara">This paragraph can be shown or hidden using jQuery!</p>
+  <button id="hideBtn">Hide</button>
+  <button id="showBtn">Show</button>
+  <button id="toggleBtn">Toggle</button>
+
+  <hr>
+
+  <h2>Task 3: Fade Methods</h2>
+  <img id="myImage" src="https://via.placeholder.com/150" alt="Example Image">
+  <button id="fadeOutBtn">Fade Out</button>
+  <button id="fadeInBtn">Fade In</button>
+  <button id="fadeToggleBtn">Fade Toggle</button>
+
+  <hr>
+
+  <h2>Task 4: Slide Methods</h2>
+  <button id="slideDownBtn">Slide Down</button>
+  <button id="slideUpBtn">Slide Up</button>
+  <button id="slideToggleBtn">Slide Toggle</button>
+
+  <div id="panel">
+    <p>This is a collapsible panel controlled with jQuery slide methods.</p>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      console.log("jQuery is ready!");
+
+      //Task 2:
+      $("#hideBtn").click(function() {
+        $("#myPara").hide();
+      });
+
+      $("#showBtn").click(function() {
+        $("#myPara").show();
+      });
+
+      $("#toggleBtn").click(function() {
+        $("#myPara").toggle();
+      });
+
+      //Task 3:
+      $("#fadeOutBtn").click(function() {
+        $("#myImage").fadeOut();
+      });
+
+      $("#fadeInBtn").click(function() {
+        $("#myImage").fadeIn();
+      });
+
+      $("#fadeToggleBtn").click(function() {
+        $("#myImage").fadeToggle();
+      });
+
+      // Task 4:
+      $("#slideDownBtn").click(function() {
+        $("#panel").slideDown();
+      });
+
+      $("#slideUpBtn").click(function() {
+        $("#panel").slideUp();
+      });
+
+      $("#slideToggleBtn").click(function() {
+        $("#panel").slideToggle();
+      });
+    });
+  </script>
+</body>
+</html>

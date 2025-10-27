@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 6: Modifying Attributes</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+    h1 {
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #34495e;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 10px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    img {
+      max-width: 300px;
+      border-radius: 4px;
+      margin: 15px 0;
+      border: 2px solid #3498db;
+    }
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #27ae60;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    a:hover {
+      background-color: #229954;
+    }
+    .info {
+      background-color: #e8f8f5;
+      padding: 10px;
+      border-left: 4px solid #27ae60;
+      margin: 15px 0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .current-state {
+      background-color: #ecf0f1;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Task 6: Modifying Attributes</h1>
+
+    <section>
+      <h2>Change Image Source</h2>
+      <div class="info">
+        Click the buttons to change the image src attribute dynamically.
+      </div>
+      <button id="changeImg1">Show Cat</button>
+      <button id="changeImg2">Show Dog</button>
+      <button id="changeImg3">Show Bird</button>
+      <br>
+      <img id="myImage" src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300" alt="Animal">
+      <div class="current-state">
+        Current src: <span id="imgSrc">https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Change Link href</h2>
+      <div class="info">
+        Click the buttons to change the link destination dynamically.
+      </div>
+      <button id="changeLink1">Link to Google</button>
+      <button id="changeLink2">Link to GitHub</button>
+      <button id="changeLink3">Link to MDN</button>
+      <br>
+      <a id="myLink" href="https://www.example.com" target="_blank">Click Me - Currently: Example</a>
+      <div class="current-state">
+        Current href: <span id="linkHref">https://www.example.com</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+
+      $('#changeImg1').click(function() {
+        const newSrc = 'https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300';
+        $('#myImage').attr('src', newSrc);
+        $('#imgSrc').text(newSrc);
+      });
+
+      $('#changeImg2').click(function() {
+        const newSrc = 'https://images.unsplash.com/photo-1633722715463-d30628cba4c3?w=300';
+        $('#myImage').attr('src', newSrc);
+        $('#imgSrc').text(newSrc);
+      });
+
+      $('#changeImg3').click(function() {
+        const newSrc = 'https://images.unsplash.com/photo-1444464666175-1c594f3ee9f7?w=300';
+        $('#myImage').attr('src', newSrc);
+        $('#imgSrc').text(newSrc);
+      });
+
+      $('#changeLink1').click(function() {
+        const newHref = 'https://www.google.com';
+        $('#myLink')
+          .attr('href', newHref)
+          .text('Click Me - Currently: Google');
+        $('#linkHref').text(newHref);
+      });
+
+      $('#changeLink2').click(function() {
+        const newHref = 'https://www.github.com';
+        $('#myLink')
+          .attr('href', newHref)
+          .text('Click Me - Currently: GitHub');
+        $('#linkHref').text(newHref);
+      });
+
+      $('#changeLink3').click(function() {
+        const newHref = 'https://developer.mozilla.org';
+        $('#myLink')
+          .attr('href', newHref)
+          .text('Click Me - Currently: MDN');
+        $('#linkHref').text(newHref);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 1: Getting Started with jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 { color: #2c3e50; }
+    p { color: #555; }
+    .highlight {
+      background-color: lightyellow;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 id="title">Welcome!</h2>
+  <p class="message">This is a paragraph.</p>
+  <div>Another piece of text here.</div>
+
+  <script>
+    // Task 0:
+    $(document).ready(function() {
+      console.log("jQuery is ready!");
+      // Task 1:
+      $("#title").text("Hello from jQuery!");
+
+      $(".message").html("<b>This text is now bold and changed via jQuery!</b>");
+
+      $("div").text("All divs have been updated!");
+
+      $("#title").css({
+        "color": "blue",
+        "font-size": "28px"
+      });
+
+      $(".message").css("color", "green");
+      $("div").css("background-color", "lightyellow");
+    });
+  </script>
+</body>
+</html>

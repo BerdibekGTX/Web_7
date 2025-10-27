@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Animations (Simple)</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 { color: #333; }
+    button {
+      margin: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .area {
+      width: 400px;
+      height: 200px;
+      border: 1px solid #ccc;
+      margin: 15px 0;
+      position: relative;
+      background: #f9f9f9;
+    }
+    .box {
+      width: 50px;
+      height: 50px;
+      background: coral;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 8 -->
+  <h2>Task 8: Basic Animation</h2>
+  <button id="btn-basic">Animate Box</button>
+  <div class="area">
+    <div class="box" id="box-basic"></div>
+  </div>
+
+  <!-- Task 9 -->
+  <h2>Task 9: Sequential Animations</h2>
+  <button id="btn-seq">Start Sequence</button>
+  <div class="area">
+    <div class="box" id="box-seq" style="background: skyblue;"></div>
+  </div>
+
+  <!-- Task 10 -->
+  <h2>Task 10: Combined Animation</h2>
+  <button id="btn-combined">Run Combined</button>
+  <div class="area">
+    <div class="box" id="box-combined" style="background: lightgreen;"></div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+
+      // Task 8:
+      $("#btn-basic").click(function() {
+        $("#box-basic").animate({
+          left: '200px',
+          top: '100px',
+          width: '100px',
+          height: '100px'
+        }, 1000);
+      });
+
+      // Task 9:
+      $("#btn-seq").click(function() {
+        $("#box-seq")
+          .animate({ left: '300px' }, 500)
+          .animate({ top: '100px' }, 500)
+          .animate({ width: '30px', height: '30px' }, 500)
+          .animate({ left: '0px', top: '0px', width: '50px', height: '50px' }, 500);
+      });
+
+      // Task 10:
+      $("#btn-combined").click(function() {
+        $("#box-combined").animate({
+          left: '150px',
+          top: '80px',
+          width: '80px',
+          height: '80px',
+          opacity: 0.5
+        }, 1000)
+        .animate({
+          left: '0px',
+          top: '0px',
+          width: '50px',
+          height: '50px',
+          opacity: 1
+        }, 1000);
+      });
+
+    });
+  </script>
+
+</body>
+</html>
